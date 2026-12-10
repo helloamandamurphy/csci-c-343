@@ -6,7 +6,13 @@
 #include <fstream>
 #include <iostream>
 #include <sstream>
+#include <queue>
 
+// Constructor
+MazeWorm::MazeWorm() {
+    startVertex = -1;
+    endVertex = -1;
+}
 // Resize if vertex does not currently fit within the graph
 void MazeWorm::resizeToFitVertex(const int vertex) {
     if (vertex >= graph.size()) {
@@ -14,9 +20,15 @@ void MazeWorm::resizeToFitVertex(const int vertex) {
     }
 }
 
+bool MazeWorm::isValidVertex(int vertex) const {
+    return vertex >= 1 && vertex < graph.size();
+}
+
 bool MazeWorm::loadFromFile(const std::string& filename) {
     // start with an empty graph
     graph.clear();
+    startVertex = -1;
+    startVertex = -1;
 
     // open file
     std::ifstream file(filename);
@@ -39,6 +51,15 @@ bool MazeWorm::loadFromFile(const std::string& filename) {
         if (!(lineStream >> sourceVertex)) {
             continue;
         }
+
+        // sets first vertex to the starting vertex only if startVertex is -1 (first time the loop runs)
+        if (startVertex == -1) {
+            startVertex = sourceVertex;
+        }
+
+        // update endVertex value every time the loop runs so it holds the last value
+        endVertex = sourceVertex;
+
         // if the vertex is greater than the graph, increase graph size
         resizeToFitVertex(sourceVertex);
 
@@ -63,4 +84,49 @@ void MazeWorm::printGraph() const {
         }
         std::cout << std::endl;
     }
+}
+
+
+void MazeWorm::findTheShortestPath() {
+    // check if the startVertex and endVertex are within range
+    if (!isValidVertex(startVertex) || !isValidVertex(endVertex)) {
+        std::cout << "Invalid start or end vertex" << std::endl;
+        return;
+    }
+
+    std::queue<int> wormTrail;
+
+    // Initialize starting vertex
+    graph[startVertex].setKnown(true);
+    graph[startVertex].setCost(0);
+    wormTrail.push(startVertex);
+
+    // Explore vertices until the end
+    while (!wormTrail.empty()) {
+        int currentVertex = wormTrail.front();
+        wormTrail.pop();
+
+        // Stop early if worm gets to the end vertex
+        if (currentVertex == endVertex) {
+            break;
+        }
+
+        for (int neighborVertex : graph[currentVertex].getNeighbors()) {
+            // only go to neighbors that are !known
+            if (!graph[neighborVertex].isKnown()) {
+                graph[neighborVertex].setKnown(true);
+                graph[neighborVertex].setCost(graph[currentVertex].getCost() + 1);
+                graph[neighborVertex].setParent(currentVertex);
+                wormTrail.push(neighborVertex);
+            }
+        }
+    }
+
+    if (!graph[endVertex].isKnown()) {
+        std::cout << "No path found from " << startVertex << " to " << endVertex << std::endl;
+        return;
+    }
+
+    // Print shortest path cost
+    std::cout << "Shortest Path Cost: " << graph[endVertex].getCost() << std::endl;
 }

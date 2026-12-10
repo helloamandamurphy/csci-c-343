@@ -10,17 +10,25 @@
 
 
 class MazeWorm {
-    // rebuild again again
     std::vector<Vertex> graph;
+    int startVertex;
+    int endVertex;
+
     // Helper function to resize graph if vertex is out of current bounds
     void resizeToFitVertex(int vertex);
+    
+    // Helper function to check if vertex is in bounds
+    bool isValidVertex(int vertex) const;
 
     public:
     // Constructor
-    MazeWorm() = default;
+    MazeWorm();
 
     // Load maze file
     bool loadFromFile(const std::string& filename);
+
+    // Find shortest path
+    void findTheShortestPath();
 
     // Print
     void printGraph() const;

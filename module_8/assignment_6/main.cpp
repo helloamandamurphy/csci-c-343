@@ -6,6 +6,7 @@ int main() {
 
     if (worm.loadFromFile("mazes/test-maze.txt")) {
         worm.printGraph();
+        worm.findTheShortestPath();
     }
 
     // Output for first test maze--just loading and printing
