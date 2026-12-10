@@ -7,12 +7,9 @@
 #include <iostream>
 #include <sstream>
 #include <queue>
+#include <stack>
 
-// Constructor
-MazeWorm::MazeWorm() {
-    startVertex = -1;
-    endVertex = -1;
-}
+// PRIVATE HELPERS
 // Resize if vertex does not currently fit within the graph
 void MazeWorm::resizeToFitVertex(const int vertex) {
     if (vertex >= graph.size()) {
@@ -22,6 +19,13 @@ void MazeWorm::resizeToFitVertex(const int vertex) {
 
 bool MazeWorm::isValidVertex(int vertex) const {
     return vertex >= 1 && vertex < graph.size();
+}
+
+// PUBLIC MEMBER FUNCTIONS
+// Constructor
+MazeWorm::MazeWorm() {
+    startVertex = -1;
+    endVertex = -1;
 }
 
 bool MazeWorm::loadFromFile(const std::string& filename) {
@@ -103,7 +107,7 @@ void MazeWorm::findTheShortestPath() {
         for (int neighborVertex : graph[currentVertex].getNeighbors()) {
             // only go to neighbors that are !known
             if (!graph[neighborVertex].isKnown()) {
-                graph[neighborVertex].setKnown(true);
+                graph[neighborVertex].setKnown(true); // set on enqueue
                 graph[neighborVertex].setCost(graph[currentVertex].getCost() + 1);
                 graph[neighborVertex].setParent(currentVertex);
                 wormTrail.push(neighborVertex);
@@ -126,19 +130,21 @@ void MazeWorm::printShortestPath() const {
     }
 
     // Get path by working backwards
-    std::vector<int> shortestPath;
+    std::stack<int> shortestPath;
     int traceVertex = endVertex;
     while (traceVertex != -1) {
-        shortestPath.push_back(traceVertex);
+        shortestPath.push(traceVertex);
         traceVertex = graph[traceVertex].getParent();
     }
 
     // Print the cost and vector in reverse (start -> finish)
     std::cout << "Shortest Path Cost: " << graph[endVertex].getCost() << std::endl;
     std::cout << "Shortest Path: ";
-    for (int index = shortestPath.size() - 1; index >= 0; --index) {
-        std::cout << shortestPath[index];
-        if (index > 0) {
+    while (!shortestPath.empty()) {
+        std::cout << shortestPath.top();
+        shortestPath.pop();
+
+        if (!shortestPath.empty()) {
             std::cout << " -> ";
         }
     }
