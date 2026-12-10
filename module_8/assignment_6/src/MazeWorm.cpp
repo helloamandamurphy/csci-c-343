@@ -28,7 +28,7 @@ bool MazeWorm::loadFromFile(const std::string& filename) {
     // start with an empty graph
     graph.clear();
     startVertex = -1;
-    startVertex = -1;
+    endVertex = -1;
 
     // open file
     std::ifstream file(filename);
@@ -114,6 +114,12 @@ void MazeWorm::findTheShortestPath() {
 }
 
 void MazeWorm::printShortestPath() const {
+    // Catch if endVertex is -1
+    if (!isValidVertex(endVertex)) {
+        std::cout << "No maze loaded" << std::endl;
+        return;
+    }
+
     if (!graph[endVertex].isKnown()) {
         std::cout << "No path found from " << startVertex << " to " << endVertex << std::endl;
         return;
