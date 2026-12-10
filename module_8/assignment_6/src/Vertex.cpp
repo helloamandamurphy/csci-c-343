@@ -7,7 +7,7 @@
 Vertex::Vertex() {
     known = false;
     cost = 0;
-    parent = 0;
+    parent = -1;
     // note on neighbors--vectors initialize empty, so we don't need to include it here
 }
 

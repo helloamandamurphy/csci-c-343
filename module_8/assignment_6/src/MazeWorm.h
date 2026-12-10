@@ -16,7 +16,7 @@ class MazeWorm {
 
     // Helper function to resize graph if vertex is out of current bounds
     void resizeToFitVertex(int vertex);
-    
+
     // Helper function to check if vertex is in bounds
     bool isValidVertex(int vertex) const;
 
@@ -31,7 +31,7 @@ class MazeWorm {
     void findTheShortestPath();
 
     // Print
-    void printGraph() const;
+    void printShortestPath() const;
 };
 
 

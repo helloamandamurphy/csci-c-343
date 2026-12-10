@@ -76,17 +76,6 @@ bool MazeWorm::loadFromFile(const std::string& filename) {
 
 }
 
-void MazeWorm::printGraph() const {
-    for (size_t vertexIndex = 0; vertexIndex < graph.size(); ++vertexIndex) {
-        std::cout << "v" << vertexIndex << ": ";
-        for (int neighborVertex : graph[vertexIndex].getNeighbors()) {
-            std::cout << neighborVertex << " ";
-        }
-        std::cout << std::endl;
-    }
-}
-
-
 void MazeWorm::findTheShortestPath() {
     // check if the startVertex and endVertex are within range
     if (!isValidVertex(startVertex) || !isValidVertex(endVertex)) {
@@ -121,12 +110,31 @@ void MazeWorm::findTheShortestPath() {
             }
         }
     }
+    printShortestPath();
+}
 
+void MazeWorm::printShortestPath() const {
     if (!graph[endVertex].isKnown()) {
         std::cout << "No path found from " << startVertex << " to " << endVertex << std::endl;
         return;
     }
 
-    // Print shortest path cost
+    // Get path by working backwards
+    std::vector<int> shortestPath;
+    int traceVertex = endVertex;
+    while (traceVertex != -1) {
+        shortestPath.push_back(traceVertex);
+        traceVertex = graph[traceVertex].getParent();
+    }
+
+    // Print the cost and vector in reverse (start -> finish)
     std::cout << "Shortest Path Cost: " << graph[endVertex].getCost() << std::endl;
+    std::cout << "Shortest Path: ";
+    for (int index = shortestPath.size() - 1; index >= 0; --index) {
+        std::cout << shortestPath[index];
+        if (index > 0) {
+            std::cout << " -> ";
+        }
+    }
+    std::cout << std::endl;
 }
