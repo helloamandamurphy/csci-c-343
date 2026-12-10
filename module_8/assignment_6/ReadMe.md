@@ -17,3 +17,11 @@ cmake --build .
 
 ./assignment_6
 ```
+
+## Note
+The assignment instructions say both: 
+```Don't turn in output for this maze, it is only for testing.```
+and 
+```Turn in your C++ program, and outputs of the three test mazes. The outputs should consist of the shortest path and the path cost. ```
+
+which contradict each other, so I've included outputs for all three.
