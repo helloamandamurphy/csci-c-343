@@ -1,6 +1,22 @@
 #include <iostream>
+#include "src/MazeWorm.h"
 
 int main() {
-    std::cout << "Hello, World!" << std::endl;
+    MazeWorm worm;
+
+    if (worm.loadFromFile("mazes/test-maze.txt")) {
+        worm.printGraph();
+    }
+
+    // Output for first test maze--just loading and printing
+    // v0:
+    // v1: 2
+    // v2: 3
+    // v3: 4 5
+    // v4:
+    // v5: 6
+    // v6:
+
+
     return 0;
 }
